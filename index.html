@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Safe Test Login</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f0f0; text-align: center; padding-top: 80px; }
+        .container { background: white; padding: 40px; border-radius: 10px; display: inline-block; box-shadow: 0 0 15px #aaa; }
+        input { padding: 10px; margin: 10px 0; width: 220px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; border: none; border-radius: 5px; background-color: #4CAF50; color: white; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        p { color: red; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Safe Test Login Page</h2>
+        <form id="loginForm">
+            <input type="text" placeholder="Username" id="username"><br>
+            <input type="password" placeholder="Password" id="password"><br>
+            <button type="submit">Login</button>
+        </form>
+        <p>This is a 100% safe offline test. No data is captured.</p>
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent actual submission
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+            alert(`You typed:\nUsername: ${user}\nPassword: ${pass}`);
+            form.reset(); // clear inputs
+        });
+    </script>
+</body>
+</html>
